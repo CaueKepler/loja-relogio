@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARKON — Relógios Esqueletizados</title>
+  <meta name="description" content="ARKON. Relógios esqueletizados com o movimento à vista. Envio para todo o Brasil." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== LOADER ===== -->
+  <div class="loader" id="loader">
+    <div class="loader__logo">
+      <span>A</span><span>R</span><span>K</span><span>O</span><span>N</span>
+    </div>
+    <div class="loader__line"></div>
+  </div>
+
+  <!-- ===== CURSOR CUSTOM ===== -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ===== BARRA DE PROGRESSO ===== -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- ===== BARRA DE ANÚNCIOS ===== -->
+  <div class="topbar" id="topbar">
+    <div class="topbar__msgs">
+      <span>FRETE GRÁTIS PARA TODO O BRASIL</span>
+      <span>PARCELE EM ATÉ 3X SEM JUROS</span>
+      <span>TROCA GRÁTIS EM ATÉ 7 DIAS</span>
+    </div>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#" class="logo" data-hover>ARKON<span class="logo__dot">.</span></a>
+      <nav class="nav">
+        <a href="#catalogo" data-hover>Coleção</a>
+        <a href="#detalhes" data-hover>Engenharia</a>
+        <a href="#marca" data-hover>Marca</a>
+        <a href="#contato" data-hover>Contato</a>
+      </nav>
+      <button class="cart-btn" id="cartBtn" aria-label="Abrir carrinho" data-hover>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6L5 3H2"/>
+          <circle cx="9" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/>
+        </svg>
+        <span class="cart-btn__count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="hero__bgphoto" aria-hidden="true"></div>
+    <div class="hero__spotlight" id="spotlight"></div>
+    <div class="hero__grid"></div>
+    <h1 class="hero__bigtype" id="bigtype" aria-hidden="true">ARKON</h1>
+
+    <div class="container hero__split">
+      <div class="hero__copy">
+        <p class="hero__eyebrow">// APEX — AUTOMÁTICO ESQUELETIZADO</p>
+        <h2 class="hero__title">A máquina<br /><span class="hero__title--muted">à vista.</span></h2>
+        <p class="hero__sub">Caixa octogonal em aço. Movimento aberto, engrenagens trabalhando no seu pulso — em tempo real.</p>
+        <div class="hero__actions">
+          <a href="#catalogo" class="btn btn--primary" data-hover>Ver coleção</a>
+          <a href="#detalhes" class="btn btn--ghost" data-hover>A engenharia</a>
+        </div>
+        <div class="hero__clockchip" title="Hora exata agora">
+          <svg viewBox="0 0 100 100" class="miniclock" aria-hidden="true">
+            <circle cx="50" cy="50" r="47" fill="none" stroke="var(--border-hover)" stroke-width="1.5"/>
+            <circle cx="50" cy="50" r="42" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="1 5.5"/>
+            <line class="h-hand" x1="50" y1="56" x2="50" y2="28" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <line class="m-hand" x1="50" y1="58" x2="50" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <line class="s-hand" x1="50" y1="60" x2="50" y2="14" stroke="var(--gold)" stroke-width="1" stroke-linecap="round"/>
+            <circle cx="50" cy="50" r="2.5" fill="currentColor"/>
+          </svg>
+          <span>HORA EXATA<br /><em id="clockDigits">--:--:--</em></span>
+        </div>
+      </div>
+
+      <div class="hero__photo" id="heroWatch">
+        <div class="hero__photo-frame" data-hover>
+          <img src="img/arkon-hero.jpg" alt="ARKON APEX Silver em ângulo"
+               onerror="this.onerror=null;this.src='img/watch-3.svg';this.parentElement.classList.add('is-fallback')" />
+          <div class="hero__photo-label">APEX : SILVER<span>Automático · Aço 42 mm</span></div>
+        </div>
+        <div class="hero__photo-glow"></div>
+      </div>
+    </div>
+
+    <div class="hero__scrollhint">
+      <span></span>
+      SCROLL
+    </div>
+  </section>
+
+  <!-- ===== MARQUEE ===== -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>ESQUELETIZADO — AÇO ESCOVADO — AUTOMÁTICO — OCTOGONAL — ESQUELETIZADO — AÇO ESCOVADO — AUTOMÁTICO — OCTOGONAL — </span>
+      <span>ESQUELETIZADO — AÇO ESCOVADO — AUTOMÁTICO — OCTOGONAL — ESQUELETIZADO — AÇO ESCOVADO — AUTOMÁTICO — OCTOGONAL — </span>
+    </div>
+  </div>
+
+  <!-- ===== SHOWCASE (scroll pinado — macro do movimento) ===== -->
+  <section class="showcase" id="detalhes">
+    <div class="showcase__pin" id="showcasePin">
+      <p class="showcase__title">Engenharia em <em>cada engrenagem</em></p>
+      <div class="showcase__stage">
+        <div class="showcase__watch" id="showcaseWatch">
+          <div class="showcase__photo" data-hover>
+            <img src="img/arkon-macro.jpg" alt="Macro do movimento esqueletizado ARKON"
+                 onerror="this.onerror=null;this.src='img/watch-6.svg';this.parentElement.classList.add('is-fallback')" />
+          </div>
+          <div class="showcase__rings" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+
+        <div class="feature feature--1"><strong>AÇO 316L</strong>Caixa octogonal usinada com acabamento escovado.</div>
+        <div class="feature feature--2"><strong>ESQUELETIZADO</strong>Movimento aberto: engrenagens e rubis à vista.</div>
+        <div class="feature feature--3"><strong>AUTOMÁTICO</strong>Corda pelo movimento do pulso. Sem bateria.</div>
+        <div class="feature feature--4"><strong>5 ATM</strong>Chuva, suor e lavagem de mãos não são problema.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EDITORIAL (blueprint) ===== -->
+  <section class="editorial">
+    <div class="container editorial__inner">
+      <div class="editorial__img" data-reveal>
+        <img src="img/arkon-blueprint.jpg" alt="Vista explodida do calibre ARKON sobre desenho técnico"
+             onerror="this.onerror=null;this.parentElement.style.display='none'" />
+      </div>
+      <div class="editorial__copy">
+        <p class="editorial__eyebrow" data-reveal>// PROJETO CALIBRE 01</p>
+        <h2 class="section-title" data-reveal>Desenhado peça<br />por peça</h2>
+        <p class="editorial__text" data-reveal>
+          Do desenho técnico à montagem final, cada APEX passa por conferência
+          individual antes do envio. Não fabricamos em massa — montamos em série limitada.
+        </p>
+        <ul class="editorial__list">
+          <li data-reveal>Calibre automático com 24 rubis</li>
+          <li data-reveal>Reserva de marcha de 40 horas</li>
+          <li data-reveal>Fundo de caixa com tampa transparente</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CATÁLOGO ===== -->
+  <section class="catalog" id="catalogo">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title" data-reveal>Coleção</h2>
+        <p class="section-count" id="productTotal"></p>
+      </div>
+      <div class="catalog__grid" id="productGrid"><!-- produtos via JS --></div>
+    </div>
+  </section>
+
+  <!-- ===== BENEFÍCIOS ===== -->
+  <section class="benefits">
+    <div class="container benefits__grid">
+      <div class="benefit" data-reveal>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="17" r="1.6"/><circle cx="17" cy="17" r="1.6"/></svg>
+        <strong>Frete Grátis</strong>
+        <p>Receba seu pedido sem pagar pelo frete, em todo o Brasil.</p>
+      </div>
+      <div class="benefit" data-reveal>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 9a8 8 0 0 1 14-3M20 15a8 8 0 0 1-14 3"/><path d="M18 3v3h-3M6 21v-3h3"/></svg>
+        <strong>Troca Grátis</strong>
+        <p>Devolva em até 7 dias e receba seu dinheiro de volta.</p>
+      </div>
+      <div class="benefit" data-reveal>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        <strong>Pagamento 100% Seguro</strong>
+        <p>Pix, cartão em até 3x sem juros ou boleto. Compre sem medo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STATS ===== -->
+  <section class="stats">
+    <div class="container stats__grid">
+      <div class="stat" data-reveal><span class="stat__num" data-count="24">0</span><span class="stat__label">rubis no calibre</span></div>
+      <div class="stat" data-reveal><span class="stat__num" data-count="40">0</span><span class="stat__label">horas de reserva</span></div>
+      <div class="stat" data-reveal><span class="stat__num" data-count="90">0</span><span class="stat__label">dias de garantia</span></div>
+      <div class="stat" data-reveal><span class="stat__num" data-count="100">0</span><span class="stat__label">% conferido à mão</span></div>
+    </div>
+  </section>
+
+  <!-- ===== MARCA ===== -->
+  <section class="about" id="marca">
+    <div class="container about__inner">
+      <div data-reveal>
+        <h2 class="section-title">A marca</h2>
+        <p class="about__text">
+          ARKON® nasceu da obsessão por mecânica exposta. Relógios esqueletizados
+          em séries limitadas, conferidos um a um antes do envio via Correios com rastreio.
+        </p>
+        <div class="about__logo" data-reveal>
+          <img src="img/arkon-logo.jpg" alt="Monograma ARKON"
+               onerror="this.onerror=null;this.parentElement.style.display='none'" />
+        </div>
+      </div>
+      <ul class="about__facts">
+        <li data-reveal><strong>Envio</strong>Correios com rastreio</li>
+        <li data-reveal><strong>Pagamento</strong>Pix, cartão e boleto</li>
+        <li data-reveal><strong>Garantia</strong>90 dias contra defeitos</li>
+        <li data-reveal><strong>Série limitada</strong>Lotes numerados</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== NEWSLETTER + FOOTER ===== -->
+  <section class="newsletter">
+    <div class="container newsletter__inner" data-reveal>
+      <div>
+        <h2 class="section-title">Entre para o clube</h2>
+        <p class="newsletter__sub">Cadastre-se e saiba primeiro quando um novo lote APEX abrir.</p>
+      </div>
+      <form class="newsletter__form" id="newsletterForm">
+        <input type="email" placeholder="Seu melhor e-mail" required aria-label="E-mail" />
+        <button type="submit" class="btn btn--primary" data-hover>Assinar</button>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer" id="contato">
+    <div class="container footer__grid">
+      <div class="footer__col footer__col--brand">
+        <span class="logo logo--small">ARKON<span class="logo__dot">.</span></span>
+        <p>ARKON® é uma marca registrada. Relógios esqueletizados em séries limitadas para todo o Brasil.</p>
+      </div>
+      <div class="footer__col">
+        <strong>Atendimento</strong>
+        <a href="mailto:contato@arkon.com.br" data-hover>contato@arkon.com.br</a>
+        <a href="#" data-hover>@arkon.watches</a>
+      </div>
+      <div class="footer__col">
+        <strong>Institucional</strong>
+        <a href="#" data-hover>Rastrear pedido</a>
+        <a href="#" data-hover>Política de frete</a>
+        <a href="#" data-hover>Trocas e devoluções</a>
+        <a href="#" data-hover>Política de garantia</a>
+        <a href="#" data-hover>Privacidade</a>
+      </div>
+      <div class="footer__col">
+        <strong>Coleção</strong>
+        <a href="#col-apex" data-hover>APEX : SILVER</a>
+        <a href="#col-apex" data-hover>APEX : PHANTOM</a>
+        <a href="#col-apex" data-hover>APEX : STEEL</a>
+      </div>
+    </div>
+    <div class="container footer__legalrow">
+      <p class="footer__legal">© 2026 ARKON. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- ===== MODAL DE PRODUTO ===== -->
+  <div class="overlay" id="productOverlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="modal__close" id="modalClose" aria-label="Fechar" data-hover>&times;</button>
+      <div class="modal__body" id="modalBody"><!-- via JS --></div>
+    </div>
+  </div>
+
+  <!-- ===== CARRINHO ===== -->
+  <div class="overlay overlay--right" id="cartOverlay" hidden>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-label="Carrinho">
+      <div class="drawer__head">
+        <h3>Carrinho</h3>
+        <button class="modal__close" id="cartClose" aria-label="Fechar" data-hover>&times;</button>
+      </div>
+      <div class="drawer__items" id="cartItems"><!-- via JS --></div>
+      <div class="drawer__foot">
+        <div class="drawer__total"><span>Total</span><strong id="cartTotal">R$ 0,00</strong></div>
+        <button class="btn btn--primary btn--block" id="checkoutBtn" data-hover>Finalizar compra</button>
+        <p class="drawer__note">Pagamento seguro via Pix, cartão ou boleto.</p>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/effects.js"></script>
+</body>
+</html>
